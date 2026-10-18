@@ -1,0 +1,39 @@
+[project]
+name = "call-me-maybe"
+version = "0.1.0"
+description = "Function calling in LLMs using constrained decoding"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+    "pydantic>=2.0.0",
+    "llm-sdk",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.uv.workspace]
+members = [
+    "llm_sdk",
+]
+
+
+[dependency-groups]
+dev = [
+    "flake8>=6.0.0",
+    "mypy>=1.4.0",
+    "pytest>=7.0.0",
+]
+
+[tool.uv.sources]
+llm-sdk = { workspace = true }
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
