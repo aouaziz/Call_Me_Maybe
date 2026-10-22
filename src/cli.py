@@ -45,7 +45,8 @@ def load_file(file_path: str) -> Any:
         )
         sys.exit(1)
     except json.JSONDecodeError as e:
-        print(f"Error: Invalid JSON in file - {file_path}: {e}", file=sys.stderr)
+        print(f"Error: Invalid JSON in file - \
+              {file_path}: {e}", file=sys.stderr)
         sys.exit(1)
 
 
@@ -62,4 +63,3 @@ def load_output_file(file_path: str) -> TextIO:
             file=sys.stderr,
         )
         sys.exit(1)
-
