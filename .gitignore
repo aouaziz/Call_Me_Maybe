@@ -3,4 +3,4 @@ __pycache__/
 *.py[cod]
 .mypy_cache/
 .pytest_cache/
-data/
+data/output/

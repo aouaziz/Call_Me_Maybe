@@ -13,8 +13,10 @@ def main() -> None:
     output_file = load_output_file(args.output)
 
     fn_count = len(catalog.functions)
-    print(f"Successfully loaded {fn_count} \
-          functions and {len(prompts)} prompts.")
+    print(
+        f"Successfully loaded {fn_count} functions "
+        f"and {len(prompts)} prompts."
+    )
 
     output_file.close()
 
