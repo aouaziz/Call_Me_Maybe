@@ -1,6 +1,6 @@
 """Main entry point for the Call Me Maybe CLI."""
 
-from src.cli import load_output_file, parse_cli_args
+from src.cli import parse_cli_args, write_output_file
 from src.loaders import load_function_catalog, load_test_prompts
 
 
@@ -10,7 +10,6 @@ def main() -> None:
 
     catalog = load_function_catalog(args.functions_definition)
     prompts = load_test_prompts(args.input)
-    output_file = load_output_file(args.output)
 
     fn_count = len(catalog.functions)
     print(
@@ -18,7 +17,8 @@ def main() -> None:
         f"and {len(prompts)} prompts."
     )
 
-    output_file.close()
+    results: list[dict[str, object]] = []
+    write_output_file(args.output, results)
 
 
 if __name__ == "__main__":

@@ -4,9 +4,11 @@ CLI entry point and input/output handlers for Call Me Maybe.
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
-from typing import Any, TextIO
+import tempfile
+from typing import Any
 
 
 def parse_cli_args() -> argparse.Namespace:
@@ -52,16 +54,29 @@ def load_file(file_path: str) -> Any:
         sys.exit(1)
 
 
-def load_output_file(file_path: str) -> TextIO:
-    """Ensure directory exists and open destination file for writing."""
+def write_output_file(file_path: str, data: Any) -> None:
+    """Write JSON to a temp file, then atomically swap it into place."""
+    target = Path(file_path)
+    tmp_path: str | None = None
     try:
-        return open(file_path, "w", encoding="utf-8")
-    except FileNotFoundError:
-        Path(file_path).parent.mkdir(parents=True, exist_ok=True)
-        return open(file_path, "w", encoding="utf-8")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(
+            "w",
+            encoding="utf-8",
+            dir=target.parent,
+            prefix=f".{target.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tmp:
+            tmp_path = tmp.name
+            json.dump(data, tmp, indent=2)
+        os.replace(tmp_path, target)
     except OSError as e:
+        if tmp_path is not None:
+            Path(tmp_path).unlink(missing_ok=True)
         print(
-            f"Filesystem Error: Cannot setup output file '{file_path}'. ({e})",
+            f"Filesystem Error: Cannot write output file '{file_path}'. "
+            f"({e})",
             file=sys.stderr,
         )
         sys.exit(1)

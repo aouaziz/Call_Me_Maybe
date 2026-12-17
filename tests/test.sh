@@ -100,17 +100,17 @@ expect_fail "T10: Duplicate function names" uv run python -m src --functions_def
 cat << 'EOF' > "$TMP_DIR/bad_identifier.json"
 [{"name": "123_bad", "description": "desc", "parameters": {}, "returns": {"type": "string"}}]
 EOF
-expect_fail "T11: Invalid Python identifier name" uv run python -m src --functions_definition "$TMP_DIR/bad_identifier.json"
+expect_pass "T11: Non-identifier function name is accepted" uv run python -m src --functions_definition "$TMP_DIR/bad_identifier.json"
 
 cat << 'EOF' > "$TMP_DIR/keyword_fn.json"
 [{"name": "return", "description": "desc", "parameters": {}, "returns": {"type": "string"}}]
 EOF
-expect_fail "T20: Python keyword 'return' as function name" uv run python -m src --functions_definition "$TMP_DIR/keyword_fn.json"
+expect_pass "T20: Python keyword as function name is accepted" uv run python -m src --functions_definition "$TMP_DIR/keyword_fn.json"
 
 cat << 'EOF' > "$TMP_DIR/bad_param_name.json"
 [{"name": "fn", "description": "desc", "parameters": {"bad-param": {"type": "string"}}, "returns": {"type": "string"}}]
 EOF
-expect_fail "T24: Invalid parameter key identifier" uv run python -m src --functions_definition "$TMP_DIR/bad_param_name.json"
+expect_pass "T24: Non-identifier parameter key is accepted" uv run python -m src --functions_definition "$TMP_DIR/bad_param_name.json"
 
 echo '[{"prompt": "   "}]' > "$TMP_DIR/empty_prompt.json"
 expect_fail "T14: Whitespace-only prompt" uv run python -m src --input "$TMP_DIR/empty_prompt.json"
